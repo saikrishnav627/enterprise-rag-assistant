@@ -1,0 +1,10 @@
+[
+  {"question": "How many days per week can employees work remotely?", "expected_source": "remote_work_policy.md", "expected_phrase": "three days per week"},
+  {"question": "What is the home office stipend amount?", "expected_source": "remote_work_policy.md", "expected_phrase": "$500"},
+  {"question": "What is the daily meal reimbursement limit during travel?", "expected_source": "expense_policy.md", "expected_phrase": "$75 per day"},
+  {"question": "Within how many days must expense reports be submitted?", "expected_source": "expense_policy.md", "expected_phrase": "30 days"},
+  {"question": "Who approves expenses above $1,000?", "expected_source": "expense_policy.md", "expected_phrase": "department director"},
+  {"question": "How often do passwords expire?", "expected_source": "it_support.md", "expected_phrase": "90 days"},
+  {"question": "How fast must a Severity 1 incident be acknowledged?", "expected_source": "it_support.md", "expected_phrase": "15 minutes"},
+  {"question": "Who approves new software before installation?", "expected_source": "it_support.md", "expected_phrase": "security team"}
+]
