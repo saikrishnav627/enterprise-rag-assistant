@@ -1,0 +1,4 @@
+# Everything in requirements.txt plus Hugging Face embeddings and Pinecone
+-r requirements.txt
+sentence-transformers>=3.3
+pinecone>=7.0
