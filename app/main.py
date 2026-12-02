@@ -5,7 +5,10 @@ import logging
 from dataclasses import asdict
 from functools import lru_cache
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from .config import settings
@@ -17,9 +20,22 @@ log = logging.getLogger("rag-api")
 app = FastAPI(title="Enterprise RAG Knowledge Assistant", version="1.0.0")
 
 
+SAMPLE_DOCS = Path(__file__).resolve().parent.parent / "data" / "sample_docs"
+
+
 @lru_cache
 def get_pipeline() -> RAGPipeline:
-    return RAGPipeline(settings)
+    rag = RAGPipeline(settings)
+    if settings.autoload_samples and rag.store.count() == 0 and SAMPLE_DOCS.exists():
+        for doc in sorted(SAMPLE_DOCS.glob("*.md")):
+            rag.ingest(doc.name, doc.read_bytes())
+        log.info("autoloaded sample docs: %d chunks", rag.store.count())
+    return rag
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 class AskRequest(BaseModel):
