@@ -41,4 +41,12 @@ class HuggingFaceEmbedder:
 def get_embedder(backend: str, model_name: str):
     if backend == "hashing":
         return HashingEmbedder()
-    return HuggingFaceEmbedder(model_name)
+    try:
+        return HuggingFaceEmbedder(model_name)
+    except ImportError:
+        # Lightweight deployments (e.g. a free cloud tier) skip sentence-transformers
+        import logging
+        logging.getLogger("rag-api").warning(
+            "sentence-transformers not installed; using the offline hashing embedder. "
+            "Install requirements-full.txt for Hugging Face embeddings.")
+        return HashingEmbedder()
