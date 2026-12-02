@@ -25,6 +25,8 @@ class Settings:
     chunk_overlap: int = field(default_factory=lambda: int(_env("CHUNK_OVERLAP", "120")))
     top_k: int = field(default_factory=lambda: int(_env("TOP_K", "4")))
     min_score: float = field(default_factory=lambda: float(_env("MIN_SCORE", "0.15")))
+    # Load the sample policy documents at startup so the live demo works out of the box
+    autoload_samples: bool = field(default_factory=lambda: _env("AUTOLOAD_SAMPLES", "true").lower() == "true")
 
 
 settings = Settings()
