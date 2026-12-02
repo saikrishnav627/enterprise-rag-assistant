@@ -1,5 +1,12 @@
 Enterprise RAG-Based Knowledge Assistant
 A Retrieval-Augmented Generation (RAG) service that answers questions over a company knowledge base and cites the exact passages each answer comes from. It refuses to answer when the documents don't contain the answer.
+🚀 Live demo
+https://enterprise-rag-assistant-jcp9.onrender.com (free hosting: the first visit after a quiet period can take up to a minute to wake up)
+Try it in 30 seconds: open the link → click POST /ask → Try it out → paste the question below → Execute.
+```json
+{"question": "How fast must a Severity 1 incident be acknowledged?"}
+```
+You'll get a cited answer from the sample company policies ("within 15 minutes [1]"). Other questions to try: "What is the meal reimbursement limit during business travel?", "How often do passwords expire?"
 Stack: Python · LangChain · Hugging Face (sentence-transformers) · Pinecone · FastAPI · Docker · GitHub Actions
 ```
             ┌─────────── /ingest ───────────┐                ┌──────────── /ask ────────────┐
